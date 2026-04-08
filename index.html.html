@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBFBFD">
+<title>ClaimPath — Depo-Provera Legal Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-50..200" rel="stylesheet">
+<style>
+  /* ───────────────────────────────────────────
+     APPLE × MATERIAL — DESIGN TOKENS
+     ─────────────────────────────────────────── */
+  :root {
+    /* Surfaces — Apple-inspired warm whites */
+    --bg: #FBFBFD;
+    --bg-elevated: #FFFFFF;
+    --surface-1: #F5F5F7;
+    --surface-2: #EEEEF2;
+    --surface-tonal: #F0F4FA;
+
+    /* Ink — Apple's signature near-blacks */
+    --ink: #1D1D1F;
+    --ink-2: #424245;
+    --ink-3: #6E6E73;
+    --ink-4: #86868B;
+    --ink-5: #AEAEB2;
+
+    /* Hairlines */
+    --hairline: rgba(0,0,0,0.08);
+    --hairline-strong: rgba(0,0,0,0.14);
+
+    /* Primary — Apple blue, refined for trust */
+    --primary: #0071E3;
+    --primary-hover: #0077ED;
+    --primary-pressed: #0062C4;
+    --primary-ink: #003C82;
+    --primary-tonal: #E8F1FE;
+    --primary-tonal-2: #D5E5FB;
+
+    /* Semantic — Material 3 inspired tonals */
+    --success: #1E8E3E;
+    --success-tonal: #E6F4EA;
+    --warning: #B25E09;
+    --warning-tonal: #FEF3E2;
+    --error: #C5221F;
+    --error-tonal: #FCE8E6;
+    --info-tonal: #E8F0FE;
+
+    /* Tier accents */
+    --tier-1: #0071E3;
+    --tier-1-tonal: #E8F1FE;
+    --tier-2: #7B3FF2;
+    --tier-2-tonal: #F1EBFE;
+    --tier-3: #C5221F;
+    --tier-3-tonal: #FCE8E6;
+
+    /* Radii — Apple-large + Material rounded */
+    --r-xs: 8px;
+    --r-sm: 12px;
+    --r-md: 16px;
+    --r-lg: 22px;
+    --r-xl: 28px;
+    --r-2xl: 36px;
+    --r-pill: 999px;
+
+    /* Elevation — Material with Apple restraint */
+    --e1: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.03);
+    --e2: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+    --e3: 0 12px 32px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04);
+    --e4: 0 24px 60px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.06);
+
+    /* Motion */
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);  /* Apple's spring */
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 180ms;
+    --dur: 320ms;
+    --dur-slow: 520ms;
+
+    /* Type */
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection { background: var(--primary-tonal-2); color: var(--primary-ink); }
+
+  .material-symbols-rounded {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+    user-select: none;
+    vertical-align: middle;
+  }
+  .icon-fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  .icon-sm { font-size: 18px; }
+  .icon-lg { font-size: 28px; }
+  .icon-xl { font-size: 36px; }
+
+  /* ───────────────────────────────────────────
+     NAV BAR — Frosted glass (Apple Vibrancy)
+     ─────────────────────────────────────────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251, 251, 253, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right));
+  }
+  .nav-inner {
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0071E3, #0A56C5);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(0,113,227,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .brand-mark .material-symbols-rounded { font-size: 18px; font-variation-settings: 'FILL' 1, 'wght' 600; }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .brand-name em { font-weight: 500; color: var(--primary); }
+  .nav-spacer { flex: 1; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: var(--success-tonal);
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 590;
+    letter-spacing: -0.005em;
+  }
+  .nav-pill .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+  .nav-meta { font-size: 12px; color: var(--ink-3); display: none; }
+  @media (min-width: 720px) { .nav-meta { display: block; } }
+
+  /* ───────────────────────────────────────────
+     STEPPER — Apple segmented + Material progress
+     ─────────────────────────────────────────── */
+  .stepper-bar {
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 56px;
+    z-index: 90;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(251, 251, 253, 0.85);
+  }
+  .stepper {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .stepper-track {
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: var(--r-pill);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .stepper-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #34A1FF);
+    border-radius: var(--r-pill);
+    width: 25%;
+    transition: width var(--dur-slow) var(--ease);
+  }
+  .stepper-labels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .step {
+    cursor: pointer;
+    padding: 4px 2px;
+    text-align: center;
+    transition: all var(--dur) var(--ease);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--ink-3);
+    font-size: 10px;
+    font-weight: 600;
+    margin-right: 6px;
+    transition: all var(--dur) var(--ease);
+    vertical-align: middle;
+  }
+  .step-num .material-symbols-rounded { font-size: 12px; font-variation-settings: 'wght' 700; }
+  .step-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 510;
+    letter-spacing: -0.005em;
+    vertical-align: middle;
+    display: none;
+  }
+  @media (min-width: 600px) { .step-label { display: inline; } }
+  .step.active .step-num { background: var(--primary); color: #fff; transform: scale(1.1); }
+  .step.active .step-label { color: var(--ink); }
+  .step.completed .step-num { background: var(--primary); color: #fff; }
+  .step.completed .step-label { color: var(--ink-2); }
+
+  /* ───────────────────────────────────────────
+     MAIN
+     ─────────────────────────────────────────── */
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 120px; }
+  @media (min-width: 720px) { main { padding: 56px 20px 140px; } }
+  .hidden { display: none !important; }
+
+  /* Section eyebrow + headline */
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 590;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+    padding: 5px 11px;
+    background: var(--primary-tonal);
+    border-radius: var(--r-pill);
+  }
+  h1.display {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5.5vw, 52px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-variation-settings: 'opsz' 72;
+  }
+  h1.display em { font-weight: 500; color: var(--primary); }
+  .section-sub {
+    font-size: 17px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    letter-spacing: -0.012em;
+    max-width: 580px;
+    margin-bottom: 32px;
+  }
+
+  /* ───────────────────────────────────────────
+     DISCLAIMER — Material banner
+     ─────────────────────────────────────────── */
+  .banner {
+    display: flex;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--warning-tonal);
+    border-radius: var(--r-md);
+    margin-bottom: 28px;
+    border: 1px solid rgba(178, 94, 9, 0.12);
+  }
+  .banner .material-symbols-rounded { color: var(--warning); flex-shrink: 0; font-size: 22px; }
+  .banner-text { font-size: 13px; line-height: 1.55; color: #6B3F08; }
+  .banner-text strong { color: var(--warning); font-weight: 600; }
+
+  /* ───────────────────────────────────────────
+     HERO CASE CARD — Featured
+     ─────────────────────────────────────────── */
+  .case-hero {
+    background: var(--bg-elevated);
+    border-radius: var(--r-2xl);
+    overflow: hidden;
+    box-shadow: var(--e2);
+    border: 1px solid var(--hairline);
+    transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .case-hero:hover { box-shadow: var(--e3); transform: translateY(-2px); }
+
+  .case-hero-top {
+    background: radial-gradient(ellipse at top right, #1A4FB8 0%, #0A2A6B 60%, #061B4A 100%);
+    padding: 36px 32px 32px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-hero-top::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(120, 180, 255, 0.18) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .case-hero-top::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  }
+  .case-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(10px);
+    border: 0.5px solid rgba(255,255,255,0.25);
+    padding: 6px 13px;
+    border-radius: var(--r-pill);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .case-tag .pulse { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); animation: pulse-glow 2s infinite; }
+  @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); } 50% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); } }
+  .case-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+    font-weight: 600;
+    position: relative;
+    font-variation-settings: 'opsz' 72;
+  }
+  .case-title em { font-weight: 500; opacity: 0.92; }
+  .case-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.78);
+    max-width: 520px;
+    position: relative;
+  }
+
+  .case-hero-bottom { padding: 24px 28px 26px; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-bottom: 22px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface-1);
+  }
+  .stat {
+    padding: 16px 14px;
+    text-align: center;
+    border-right: 1px solid var(--hairline);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+  .stat-val {
+    font-family: var(--font-display);
+    font-size: 19px;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .case-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .case-actions .btn { flex: 1; min-width: 180px; }
+
+  /* ───────────────────────────────────────────
+     BUTTONS — Apple pill + Material tonal
+     ─────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 510;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    border: none;
+    transition: all var(--dur-fast) var(--ease);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background var(--dur-fast) var(--ease);
+    pointer-events: none;
+  }
+  .btn:hover::before { background: rgba(255,255,255,0.08); }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(0,113,227,0.25);
+  }
+  .btn-primary:hover { background: var(--primary-hover); box-shadow: 0 4px 14px rgba(0,113,227,0.32); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+  .btn-primary:disabled:hover::before { background: transparent; }
+
+  .btn-tonal {
+    background: var(--primary-tonal);
+    color: var(--primary-ink);
+  }
+  .btn-tonal:hover { background: var(--primary-tonal-2); }
+
+  .btn-outline {
+    background: var(--bg-elevated);
+    color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+  }
+  .btn-outline:hover { background: var(--surface-1); border-color: var(--ink-4); }
+
+  .btn-ghost { background: transparent; color: var(--ink-2); }
+  .btn-ghost:hover { background: var(--surface-1); }
+
+  .btn-lg { padding: 16px 28px; font-size: 16px; }
+  .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+  .btn-row.end { justify-content: flex-end; }
+
+  /* ───────────────────────────────────────────
+     CARDS — Apple grouped tables
+     ─────────────────────────────────────────── */
+  .card {
+    background: var(--bg-elevated);
+    border-radius: var(--r-xl);
+    padding: 28px;
+    margin-bottom: 18px;
+    border: 1px solid var(--hairline);
+    box-shadow: var(--e1);
+  }
+  @media (max-width: 520px) { .card { padding: 22px 20px; border-radius: var(--r-lg); } }
+
+  .card-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-3);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-eyebrow .material-symbols-rounded { font-size: 16px; color: var(--primary); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 24px; }
+  .row > div { min-width: 0; }
+  .info-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); margin-bottom: 4px; }
+  .info-value { font-size: 15px; color: var(--ink); font-weight: 500; letter-spacing: -0.01em; }
+
+  .alert {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: var(--r-md);
+    background: var(--info-tonal);
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 113, 227, 0.1);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--primary-ink);
+  }
+  .alert .material-symbols-rounded { color: var(--primary); flex-shrink: 0; font-size: 20px; }
+
+  /* ───────────────────────────────────────────
+     CHIPS — Material 3 input chips
+     ─────────────────────────────────────────── */
+  .sub-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-label::after { content: ''; flex: 1; height: 1px; background: var(--hairline); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--hairline-strong);
+    background: var(--bg-elevated);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    user-select: none;
+    letter-spacing: -0.005em;
+  }
+  .chip:hover { border-color: var(--primary); background: var(--primary-tonal); }
+  .chip.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    padding-left: 11px;
+  }
+  .chip-check { display: none; font-size: 16px; }
+  .chip.selected .chip-check { display: inline-flex; }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .product-pill {
+    padding: 14px 16px;
+    border-radius: var(--r-md);
+    border: 1.5px solid var(--hairline-strong);
+    background: var(--bg-elevated);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    text-align: left;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    position: relative;
+  }
+  .product-pill:hover { border-color: var(--primary); background: var(--primary-tonal); }
+  .product-pill.selected {
+    background: var(--primary-tonal);
+    border-color: var(--primary);
+    color: var(--primary-ink);
+    font-weight: 600;
+    padding-right: 38px;
+  }
+  .product-pill.selected::after {
+    content: 'check_circle';
+    font-family: 'Material Symbols Rounded';
+    font-variation-settings: 'FILL' 1, 'wght' 500;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 20px;
+  }
+
+  /* ───────────────────────────────────────────
+     COMPENSATION DISPLAY
+     ─────────────────────────────────────────── */
+  .comp-card {
+    background: var(--bg-elevated);
+    border-radius: var(--r-xl);
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid var(--hairline);
+    box-shadow: var(--e1);
+  }
+  .comp-display {
+    background: radial-gradient(ellipse at center, #1A4FB8 0%, #0A2A6B 80%);
+    padding: 44px 28px 38px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .comp-display::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(120,180,255,0.12) 0%, transparent 35%);
+    pointer-events: none;
+  }
+  .comp-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .comp-amount {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 8vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+    position: relative;
+    font-weight: 600;
+    font-variation-settings: 'opsz' 96;
+  }
+  .comp-amount em { font-weight: 500; color: #93C5FD; }
+  .comp-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.55;
+    max-width: 440px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .comp-tiers {
+    padding: 24px 28px 28px;
+  }
+  .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 540px) { .tier-grid { grid-template-columns: 1fr; } }
+  .tier-card {
+    background: var(--surface-1);
+    border-radius: var(--r-md);
+    padding: 16px 14px;
+    text-align: center;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all var(--dur-fast) var(--ease);
+  }
+  .tier-card:hover { background: var(--primary-tonal); }
+  .tier-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-tonal);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,113,227,0.12);
+  }
+  .tier-name { font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tier-amount { font-family: var(--font-display); font-size: 17px; color: var(--primary-ink); letter-spacing: -0.01em; }
+
+  .elig-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .elig-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .elig-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary-tonal);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ───────────────────────────────────────────
+     DETAIL PAGE
+     ─────────────────────────────────────────── */
+  #panel-detail { display: none; }
+  #panel-detail.active { display: block; }
+
+  /* Wider layout when detail is active */
+  body.detail-mode main { max-width: 1120px; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px 8px 10px;
+    border-radius: var(--r-pill);
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 510;
+    cursor: pointer;
+    margin-bottom: 28px;
+    transition: all var(--dur-fast) var(--ease);
+  }
+  .back-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .back-btn .material-symbols-rounded { font-size: 18px; }
+
+  /* ─── EDITORIAL HERO ─── */
+  .d-hero { margin-bottom: 44px; }
+  .d-hero-meta { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; align-items: center; }
+  .d-tag-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 13px;
+    border-radius: var(--r-pill);
+    background: var(--success-tonal);
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .d-tag-pill.muted {
+    background: var(--surface-1);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    border: 1px solid var(--hairline);
+  }
+  .d-tag-pill .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+  .d-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6.5vw, 64px);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+    max-width: 820px;
+    font-variation-settings: 'opsz' 96;
+  }
+  .d-hero-sub {
+    font-size: 19px;
+    color: var(--ink-2);
+    line-height: 1.45;
+    max-width: 680px;
+    margin-bottom: 36px;
+    letter-spacing: -0.012em;
+  }
+  .d-stats-bar {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 22px 0;
+  }
+  .d-stat {
+    flex: 1;
+    padding: 0 28px;
+    border-right: 1px solid var(--hairline);
+    min-width: 0;
+  }
+  .d-stat:first-child { padding-left: 0; }
+  .d-stat:last-child { border-right: 0; padding-right: 0; }
+  .d-stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 6px;
+    font-variation-settings: 'opsz' 72;
+  }
+  .d-stat-lbl {
+    font-size: 11px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  @media (max-width: 720px) {
+    .d-stats-bar { flex-wrap: wrap; padding: 20px 0; gap: 18px 0; }
+    .d-stat { flex: 0 0 50%; padding: 0 18px 0 0; border-right: 0; }
+    .d-stat:nth-child(even) { padding-right: 0; }
+  }
+
+  /* ─── TWO-COLUMN GRID ─── */
+  .d-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .d-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+  .d-main { min-width: 0; }
+  .d-sidebar { position: sticky; top: 156px; display: flex; flex-direction: column; gap: 16px; }
+  @media (max-width: 960px) { .d-sidebar { position: static; } }
+
+  /* Section heads */
+  .d-section { margin-bottom: 56px; scroll-margin-top: 160px; }
+  .d-section:last-child { margin-bottom: 0; }
+  .d-section-head { margin-bottom: 24px; }
+  .d-section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .d-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.05;
+    font-variation-settings: 'opsz' 72;
+  }
+
+  /* ─── FACTS LIST (vertical rows, not grid) ─── */
+  .facts-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    background: var(--bg-elevated);
+  }
+  .fact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--hairline);
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .fact-row:last-child { border-bottom: 0; }
+  .fact-row:hover { background: var(--surface-1); }
+  .fact-row-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary-tonal);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .fact-row-icon .material-symbols-rounded { font-size: 22px; font-variation-settings: 'FILL' 1, 'wght' 500; }
+  .fact-row-content { flex: 1; min-width: 0; }
+  .fact-row-title { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.012em; }
+  .fact-row-body { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+
+  /* ─── HORIZONTAL TIMELINE ─── */
+  .h-timeline-wrap {
+    position: relative;
+    margin: 0 -20px;
+    padding: 0 20px;
+  }
+  .h-timeline {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding: 8px 0 24px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-2) transparent;
+  }
+  .h-timeline::-webkit-scrollbar { height: 6px; }
+  .h-timeline::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 3px; }
+  .ht-item {
+    flex: 0 0 250px;
+    scroll-snap-align: start;
+    position: relative;
+    padding: 32px 24px 0 0;
+  }
+  .ht-item::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--surface-2);
+  }
+  .ht-item.completed::before { background: var(--primary-tonal-2); }
+  .ht-item:last-child { padding-right: 0; }
+  .ht-item:last-child::before { right: 50%; }
+  .ht-marker {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 2.5px solid var(--surface-2);
+    transition: all var(--dur) var(--ease);
+    z-index: 1;
+  }
+  .ht-item.completed .ht-marker {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-tonal);
+  }
+  .ht-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .ht-item.completed .ht-date { color: var(--primary); }
+  .ht-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .ht-desc {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  /* ─── TIER SHOWCASE ─── */
+  .tier-showcase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 720px) { .tier-showcase { grid-template-columns: 1fr; } }
+  .tier-show {
+    border-radius: var(--r-lg);
+    padding: 24px 22px;
+    border: 1.5px solid;
+    position: relative;
+    overflow: hidden;
+  }
+  .tier-show::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+  }
+  .tier-show.t1 { background: var(--tier-1-tonal); border-color: rgba(0,113,227,0.18); }
+  .tier-show.t1::before { background: var(--tier-1); }
+  .tier-show.t2 { background: var(--tier-2-tonal); border-color: rgba(123,63,242,0.18); }
+  .tier-show.t2::before { background: var(--tier-2); }
+  .tier-show.t3 { background: var(--tier-3-tonal); border-color: rgba(197,34,31,0.18); }
+  .tier-show.t3::before { background: var(--tier-3); }
+  .tier-show-name {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tier-show.t1 .tier-show-name { color: var(--tier-1); }
+  .tier-show.t2 .tier-show-name { color: var(--tier-2); }
+  .tier-show.t3 .tier-show-name { color: var(--tier-3); }
+  .tier-show-amount {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    line-height: 1;
+    font-variation-settings: 'opsz' 72;
+  }
+  .tier-show.t1 .tier-show-amount { color: var(--tier-1); }
+  .tier-show.t2 .tier-show-amount { color: var(--tier-2); }
+  .tier-show.t3 .tier-show-amount { color: var(--tier-3); }
+  .tier-show-desc { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+  /* ─── SIDEBAR CARDS ─── */
+  .d-side-cta {
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--r-xl);
+    padding: 28px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .d-side-cta::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,113,227,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .d-side-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .d-side-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-bottom: 22px;
+    line-height: 1.1;
+    position: relative;
+    font-variation-settings: 'opsz' 72;
+  }
+  .d-side-amount-block {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding: 18px 0;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .d-side-amount-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 6px;
+  }
+  .d-side-amount {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #fff;
+    line-height: 1;
+    font-variation-settings: 'opsz' 72;
+  }
+  .d-side-cta .btn-primary {
+    width: 100%;
+    background: #fff;
+    color: var(--ink);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .d-side-cta .btn-primary:hover { background: #f0f0f2; }
+  .d-side-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+  .d-side-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.78);
+  }
+  .d-side-feature .material-symbols-rounded {
+    font-size: 18px;
+    color: #4ADE80;
+    font-variation-settings: 'FILL' 1, 'wght' 600;
+  }
+
+  /* TOC */
+  .d-toc {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 22px 24px;
+  }
+  .d-toc-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+  }
+  .d-toc-list { display: flex; flex-direction: column; }
+  .d-toc-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    transition: color var(--dur-fast) var(--ease);
+    font-weight: 500;
+  }
+  .d-toc-link:last-child { border-bottom: 0; }
+  .d-toc-link:hover { color: var(--primary); }
+  .d-toc-link .material-symbols-rounded {
+    font-size: 18px;
+    color: var(--ink-4);
+    transition: color var(--dur-fast);
+  }
+  .d-toc-link:hover .material-symbols-rounded { color: var(--primary); }
+
+  /* Quick facts list in sidebar */
+  .d-quick {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 22px 24px;
+  }
+  .d-quick-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+  }
+  .d-quick-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 13px;
+    gap: 12px;
+  }
+  .d-quick-row:last-child { border-bottom: 0; }
+  .d-quick-key { color: var(--ink-3); font-weight: 500; }
+  .d-quick-val { color: var(--ink); font-weight: 600; text-align: right; }
+
+
+  /* ───────────────────────────────────────────
+     LAB FINDER
+     ─────────────────────────────────────────── */
+  .input {
+    padding: 13px 16px;
+    border: 1.5px solid var(--hairline-strong);
+    border-radius: var(--r-md);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--bg-elevated);
+    outline: none;
+    transition: all var(--dur-fast) var(--ease);
+    letter-spacing: -0.01em;
+    width: 100%;
+  }
+  .input:hover { border-color: var(--ink-4); }
+  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-tonal); }
+  select.input { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236E6E73'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 38px; }
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--ink-2); letter-spacing: -0.005em; }
+
+  .lab-section { padding: 0; border: 0; box-shadow: none; background: transparent; margin-bottom: 0; }
+  .lab-search-bar {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--e1);
+    margin-bottom: 14px;
+  }
+  .lab-search-bar:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-tonal); }
+  .lab-search-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 0 14px;
+    min-width: 0;
+  }
+  .lab-search-input-wrap .material-symbols-rounded { color: var(--ink-3); font-size: 22px; flex-shrink: 0; }
+  .lab-search-input-wrap input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink);
+    padding: 12px 0;
+    letter-spacing: -0.01em;
+    min-width: 0;
+  }
+  .lab-search-input-wrap input::placeholder { color: var(--ink-4); }
+
+  .lab-locate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 16px;
+    border-radius: var(--r-pill);
+    background: var(--primary-tonal);
+    color: var(--primary);
+    border: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 590;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    flex-shrink: 0;
+    letter-spacing: -0.005em;
+  }
+  .lab-locate-btn:hover { background: var(--primary-tonal-2); }
+  .lab-locate-btn .material-symbols-rounded { font-size: 18px; }
+  .lab-locate-btn.loading .material-symbols-rounded { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .lab-search-go {
+    padding: 11px 20px;
+    border-radius: var(--r-pill);
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 590;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lab-search-go:hover { background: var(--primary-hover); }
+
+  .lab-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .lab-filter-label { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .lab-chip {
+    padding: 7px 14px;
+    border-radius: var(--r-pill);
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline-strong);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+  }
+  .lab-chip:hover { border-color: var(--primary); color: var(--primary); }
+  .lab-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .lab-status-meta {
+    font-size: 13px;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lab-status-meta strong { color: var(--ink); font-weight: 600; }
+  .lab-status-meta .material-symbols-rounded { font-size: 16px; color: var(--success); }
+
+  .lab-empty {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--ink-3);
+  }
+  .lab-empty .material-symbols-rounded { font-size: 40px; color: var(--ink-4); margin-bottom: 8px; display: block; }
+  .lab-empty-title { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+  .lab-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lab-skeleton {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+    height: 84px;
+    position: relative;
+    overflow: hidden;
+  }
+  .lab-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.04), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+  .lab-results-list { display: flex; flex-direction: column; gap: 10px; }
+  .lab-card {
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--bg-elevated);
+    transition: all var(--dur-fast) var(--ease);
+  }
+  .lab-card:hover { box-shadow: var(--e2); border-color: var(--hairline-strong); transform: translateY(-1px); }
+  .lab-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--primary-tonal);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .lab-icon .material-symbols-rounded { color: var(--primary); font-size: 22px; }
+  .lab-info { flex: 1; min-width: 0; }
+  .lab-name { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.01em; }
+  .lab-address { font-size: 12.5px; color: var(--ink-3); margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+  .lab-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lab-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: var(--r-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .lab-tag.open { background: var(--success-tonal); color: var(--success); }
+  .lab-tag.closed { background: var(--surface-2); color: var(--ink-3); }
+  .lab-tag.dist { background: var(--primary-tonal); color: var(--primary-ink); }
+  .lab-tag.test { background: #F3E8FF; color: #6B21A8; }
+  .lab-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .lab-rating { font-size: 13px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 2px; }
+  .lab-rating .material-symbols-rounded { color: #F59E0B; font-size: 16px; font-variation-settings: 'FILL' 1; }
+
+  .lab-tip {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 14px 18px;
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .lab-tip .material-symbols-rounded { color: var(--primary); font-size: 20px; flex-shrink: 0; }
+  .lab-tip strong { color: var(--ink); font-weight: 600; }
+
+  /* ───────────────────────────────────────────
+     EBOOK SECTION
+     ─────────────────────────────────────────── */
+  .ebook {
+    background: linear-gradient(135deg, #0A2A6B 0%, #1A4FB8 50%, #0A2A6B 100%);
+    border-radius: var(--r-2xl);
+    padding: 40px 40px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+  }
+  @media (max-width: 640px) { .ebook { flex-direction: column; padding: 32px 28px; gap: 24px; text-align: center; align-items: center; } }
+  .ebook::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(120,180,255,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .ebook-cover {
+    flex-shrink: 0;
+    width: 120px;
+    height: 156px;
+    background: linear-gradient(135deg, #fff 0%, #E5E5EA 100%);
+    border-radius: 6px 12px 12px 6px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.1), inset 4px 0 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 14px;
+    position: relative;
+    transform: rotate(-3deg);
+    transition: transform var(--dur) var(--ease);
+  }
+  .ebook-cover:hover { transform: rotate(0deg) scale(1.05); }
+  .ebook-cover::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(0,0,0,0.08);
+  }
+  .ebook-cover-eyebrow { font-size: 8px; font-weight: 700; color: var(--primary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .ebook-cover-title { font-family: var(--font-display); font-size: 14px; line-height: 1.15; color: var(--ink); letter-spacing: -0.015em; flex: 1; }
+  .ebook-cover-bottom { font-size: 8px; color: var(--ink-3); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-top: auto; }
+
+  .ebook-content { flex: 1; position: relative; }
+  .ebook-eyebrow { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+  .ebook-heading { font-family: var(--font-display); font-size: 26px; line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.02em; font-weight: 600; }
+  .ebook-heading em { font-weight: 500; color: #BFDBFE; }
+  .ebook-desc { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.55; margin-bottom: 18px; }
+  .ebook-includes { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+  @media (max-width: 640px) { .ebook-includes { text-align: left; max-width: 320px; margin-left: auto; margin-right: auto; margin-bottom: 22px; } }
+  .ebook-incl-item { font-size: 13px; color: rgba(255,255,255,0.85); display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+  .ebook-incl-item .material-symbols-rounded { color: #4ADE80; font-size: 18px; flex-shrink: 0; font-variation-settings: 'FILL' 1, 'wght' 600; }
+  .ebook-actions { display: inline-flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 640px) { .ebook-actions { justify-content: center; } }
+  .btn-download {
+    background: #fff;
+    color: var(--ink);
+    padding: 14px 24px;
+    border-radius: var(--r-pill);
+    font-weight: 590;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+  .btn-download:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+  .free-tag { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.7); }
+
+  /* ───────────────────────────────────────────
+     LAWYER CARDS
+     ─────────────────────────────────────────── */
+  .lawyer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 720px) { .lawyer-grid { grid-template-columns: 1fr; } }
+  .lawyer-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: all var(--dur) var(--ease);
+    box-shadow: var(--e1);
+  }
+  .lawyer-card:hover { transform: translateY(-3px); box-shadow: var(--e3); border-color: var(--hairline-strong); }
+  .lawyer-img {
+    height: 110px;
+    background: linear-gradient(135deg, #E8F1FE 0%, #C5DBFB 100%);
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .lawyer-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.4), transparent 50%);
+  }
+  .lawyer-img .material-symbols-rounded { font-size: 48px; color: var(--primary); opacity: 0.5; font-variation-settings: 'FILL' 1, 'wght' 400; }
+  .lawyer-body { padding: 18px 20px 20px; }
+  .lawyer-name { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 3px; letter-spacing: -0.015em; }
+  .lawyer-type { font-size: 12.5px; color: var(--ink-3); margin-bottom: 12px; }
+  .lawyer-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .lawyer-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: var(--r-pill);
+    letter-spacing: 0.01em;
+  }
+  .badge-fee { background: var(--success-tonal); color: var(--success); }
+  .badge-nat { background: var(--primary-tonal); color: var(--primary-ink); }
+  .badge-rated { background: #FEF3C7; color: #92400E; }
+  .badge-mdl { background: #F3E8FF; color: #6B21A8; }
+  .lawyer-meta { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-bottom: 14px; }
+  .lawyer-disclaimer { font-size: 11px; color: var(--ink-3); text-align: center; line-height: 1.55; padding: 0 16px; }
+
+  /* ───────────────────────────────────────────
+     CTA CARD
+     ─────────────────────────────────────────── */
+  .cta-card {
+    background: linear-gradient(135deg, var(--primary-tonal) 0%, #DCE9FB 100%);
+    border-radius: var(--r-2xl);
+    padding: 40px 32px;
+    text-align: center;
+    border: 1px solid rgba(0,113,227,0.15);
+  }
+  .cta-card h3 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--primary-ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .cta-card h3 em { font-weight: 500; }
+  .cta-card p {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    margin-bottom: 22px;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.55;
+  }
+
+  /* ───────────────────────────────────────────
+     FORMS
+     ─────────────────────────────────────────── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 13px; font-weight: 590; color: var(--ink-2); letter-spacing: -0.005em; }
+  .field label .req { color: var(--error); margin-left: 2px; }
+  textarea.input { resize: vertical; min-height: 110px; line-height: 1.55; }
+
+  .divider { height: 1px; background: var(--hairline); margin: 28px 0; }
+
+  .consent {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    background: var(--surface-1);
+    border-radius: var(--r-md);
+  }
+  .consent input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .consent label { font-size: 13px; color: var(--ink-2); line-height: 1.55; cursor: pointer; }
+  .consent label a { color: var(--primary); font-weight: 590; text-decoration: none; }
+  .consent label a:hover { text-decoration: underline; }
+
+  /* ───────────────────────────────────────────
+     SUCCESS
+     ─────────────────────────────────────────── */
+  .success-screen { text-align: center; padding: 60px 20px; }
+  .success-mark {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--success-tonal);
+    display: grid;
+    place-items: center;
+    margin: 0 auto 24px;
+    animation: pop 0.5s var(--ease) both;
+  }
+  @keyframes pop { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+  .success-mark .material-symbols-rounded { color: var(--success); font-size: 44px; font-variation-settings: 'FILL' 1, 'wght' 600; }
+  .success-title { font-family: var(--font-display); font-size: 36px; letter-spacing: -0.02em; margin-bottom: 12px; font-weight: 600; }
+  .success-title em { font-weight: 500; color: var(--success); }
+  .success-sub { font-size: 16px; color: var(--ink-2); max-width: 480px; margin: 0 auto 24px; line-height: 1.55; }
+  .case-ref {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--primary-ink);
+    background: var(--primary-tonal);
+    padding: 14px 24px;
+    border-radius: var(--r-md);
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+    border: 1px solid var(--primary-tonal-2);
+  }
+
+  /* Fade animation for sections */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark"><span class="material-symbols-rounded">balance</span></div>
+      <span class="brand-name">Claim<em>Path</em></span>
+    </a>
+    <div class="nav-spacer"></div>
+    <span class="nav-meta">Depo-Provera Center · 2026</span>
+    <span class="nav-pill"><span class="pulse"></span>Free Review</span>
+  </div>
+</nav>
+
+<!-- ─── STEPPER ─── -->
+<div class="stepper-bar" id="stepper-bar">
+  <div class="stepper">
+    <div class="stepper-track"><div class="stepper-fill" id="stepper-fill"></div></div>
+    <div class="stepper-labels">
+      <div class="step active" id="step-1" onclick="goToStep(1)">
+        <span class="step-num">1</span><span class="step-label">Case</span>
+      </div>
+      <div class="step" id="step-2" onclick="goToStep(2)">
+        <span class="step-num">2</span><span class="step-label">Symptoms</span>
+      </div>
+      <div class="step" id="step-3" onclick="goToStep(3)">
+        <span class="step-num">3</span><span class="step-label">Estimate</span>
+      </div>
+      <div class="step" id="step-4" onclick="goToStep(4)">
+        <span class="step-num">4</span><span class="step-label">File</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══════════════ STEP 1 ══════════════ -->
+  <section id="panel-1">
+    <span class="section-eyebrow">
+      <span class="material-symbols-rounded icon-sm icon-fill">verified</span>
+      Active MDL · 2,100+ cases
+    </span>
+    <h1 class="display">Depo-Provera <em>lawsuit</em><br>information.</h1>
+    <p class="section-sub">Review case details and start your free, confidential evaluation. Most claimants receive a response within one business day.</p>
+
+    <div class="banner">
+      <span class="material-symbols-rounded">info</span>
+      <div class="banner-text"><strong>Not legal advice.</strong> Compensation ranges are projections based on MDL data through Q1 2026. Actual awards depend on individual facts, state law, and case outcomes.</div>
+    </div>
+
+    <article class="case-hero">
+      <div class="case-hero-top">
+        <span class="case-tag"><span class="pulse"></span> Active Litigation</span>
+        <h2 class="case-title">Depo-Provera /<br><em>Brain Tumor</em> (Meningioma)</h2>
+        <p class="case-desc">Pfizer's injectable contraceptive medroxyprogesterone acetate has been linked in peer-reviewed studies to a significantly increased risk of intracranial meningioma — a type of brain tumor.</p>
+      </div>
+      <div class="case-hero-bottom">
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-label">Compensation</div>
+            <div class="stat-val">$200K–$1M+</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Cases Filed</div>
+            <div class="stat-val">2,100+</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">MDL Status</div>
+            <div class="stat-val">Active</div>
+          </div>
+        </div>
+        <div class="case-actions">
+          <button class="btn btn-primary btn-lg" onclick="selectAndContinue()">
+            <span class="material-symbols-rounded icon-sm">check_circle</span>
+            Start Free Evaluation
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="viewDetails()">
+            <span class="material-symbols-rounded icon-sm">arrow_forward</span>
+            Learn More
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ DETAIL PAGE ══════════════ -->
+  <section id="panel-detail">
+    <button class="back-btn" onclick="hideDetails()">
+      <span class="material-symbols-rounded">arrow_back_ios_new</span>
+      Back to overview
+    </button>
+
+    <!-- ─── EDITORIAL HERO ─── -->
+    <header class="d-hero">
+      <div class="d-hero-meta">
+        <span class="d-tag-pill"><span class="pulse"></span>Active Federal MDL</span>
+        <span class="d-tag-pill muted">MDL No. 3140 · N.D. Illinois</span>
+      </div>
+      <h1 class="d-hero-title">Depo-Provera brain tumor lawsuit.</h1>
+      <p class="d-hero-sub">Pfizer's injectable contraceptive medroxyprogesterone acetate has been linked in peer-reviewed studies to a significantly increased risk of intracranial meningioma — a type of brain tumor.</p>
+      <div class="d-stats-bar">
+        <div class="d-stat">
+          <div class="d-stat-num">2,100+</div>
+          <div class="d-stat-lbl">Active cases</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-stat-num">$1M+</div>
+          <div class="d-stat-lbl">Top estimate</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-stat-num">5.6×</div>
+          <div class="d-stat-lbl">Risk increase</div>
+        </div>
+        <div class="d-stat">
+          <div class="d-stat-num">2–3 yr</div>
+          <div class="d-stat-lbl">Statute window</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── TWO-COLUMN GRID ─── -->
+    <div class="d-grid">
+      <div class="d-main">
+
+        <!-- About -->
+        <section class="d-section" id="about">
+          <div class="d-section-head">
+            <div class="d-section-eyebrow"><span class="material-symbols-rounded icon-sm">menu_book</span>Overview</div>
+            <h2 class="d-section-title">About this case</h2>
+          </div>
+          <div class="facts-list">
+            <div class="fact-row">
+              <div class="fact-row-icon"><span class="material-symbols-rounded">vaccines</span></div>
+              <div class="fact-row-content">
+                <div class="fact-row-title">What is Depo-Provera?</div>
+                <div class="fact-row-body">A hormonal contraceptive injection containing medroxyprogesterone acetate (MPA), administered every 3 months. FDA-approved in 1992 and used by millions of women in the U.S.</div>
+              </div>
+            </div>
+            <div class="fact-row">
+              <div class="fact-row-icon"><span class="material-symbols-rounded">neurology</span></div>
+              <div class="fact-row-content">
+                <div class="fact-row-title">The meningioma link</div>
+                <div class="fact-row-body">A landmark 2024 study published in The BMJ found women using Depo-Provera for 1+ year faced up to 5.6× increased risk of developing intracranial meningioma compared to non-users.</div>
+              </div>
+            </div>
+            <div class="fact-row">
+              <div class="fact-row-icon"><span class="material-symbols-rounded">gavel</span></div>
+              <div class="fact-row-content">
+                <div class="fact-row-title">Pfizer's alleged liability</div>
+                <div class="fact-row-body">Plaintiffs allege Pfizer knew or should have known about this risk and failed to adequately warn patients and physicians. The MDL was established in the Northern District of Illinois (MDL No. 3140).</div>
+              </div>
+            </div>
+            <div class="fact-row">
+              <div class="fact-row-icon"><span class="material-symbols-rounded">how_to_reg</span></div>
+              <div class="fact-row-content">
+                <div class="fact-row-title">Who is eligible?</div>
+                <div class="fact-row-body">Women who received Depo-Provera injections for 1+ year and were subsequently diagnosed with intracranial meningioma may be eligible. Diagnosis should post-date the period of use.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="d-section" id="timeline">
+          <div class="d-section-head">
+            <div class="d-section-eyebrow"><span class="material-symbols-rounded icon-sm">timeline</span>Litigation Progress</div>
+            <h2 class="d-section-title">Case timeline</h2>
+          </div>
+          <div class="h-timeline-wrap">
+            <div class="h-timeline">
+              <div class="ht-item completed">
+                <div class="ht-marker"></div>
+                <div class="ht-date">April 2024</div>
+                <div class="ht-title">BMJ Study Published</div>
+                <div class="ht-desc">French researchers published findings showing 5.6× increased meningioma risk in long-term users.</div>
+              </div>
+              <div class="ht-item completed">
+                <div class="ht-marker"></div>
+                <div class="ht-date">Mid 2024</div>
+                <div class="ht-title">Federal MDL Established</div>
+                <div class="ht-desc">U.S. JPML consolidated cases into MDL No. 3140 in N.D. Illinois.</div>
+              </div>
+              <div class="ht-item completed">
+                <div class="ht-marker"></div>
+                <div class="ht-date">Late 2024</div>
+                <div class="ht-title">2,100+ Cases Filed</div>
+                <div class="ht-desc">Rapid influx of plaintiffs as awareness of BMJ findings spread nationally.</div>
+              </div>
+              <div class="ht-item">
+                <div class="ht-marker"></div>
+                <div class="ht-date">2025–2026</div>
+                <div class="ht-title">Discovery & Bellwether</div>
+                <div class="ht-desc">Document production, expert depositions, bellwether plaintiff selection underway.</div>
+              </div>
+              <div class="ht-item">
+                <div class="ht-marker"></div>
+                <div class="ht-date">2027+</div>
+                <div class="ht-title">Global Settlements</div>
+                <div class="ht-desc">Mass settlement negotiations expected following bellwether trial outcomes.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ebook -->
+        <section class="d-section" id="ebook">
+          <div class="ebook">
+            <div class="ebook-cover">
+              <div class="ebook-cover-eyebrow">ClaimPath</div>
+              <div class="ebook-cover-title">The Depo-Provera Lawsuit Guide</div>
+              <div class="ebook-cover-bottom">2026 Edition</div>
+            </div>
+            <div class="ebook-content">
+              <div class="ebook-eyebrow">Free PDF · 47 pages</div>
+              <h3 class="ebook-heading">The complete Depo-Provera guide.</h3>
+              <p class="ebook-desc">Everything you need to know about the litigation — written in plain English by legal and medical experts.</p>
+              <div class="ebook-includes">
+                <div class="ebook-incl-item"><span class="material-symbols-rounded">check_circle</span>Full case background & science explained</div>
+                <div class="ebook-incl-item"><span class="material-symbols-rounded">check_circle</span>Step-by-step guide to filing your claim</div>
+                <div class="ebook-incl-item"><span class="material-symbols-rounded">check_circle</span>Medical records to gather</div>
+                <div class="ebook-incl-item"><span class="material-symbols-rounded">check_circle</span>How attorney fees & contingency work</div>
+              </div>
+              <div class="ebook-actions">
+                <button class="btn-download" onclick="downloadEbook()">
+                  <span class="material-symbols-rounded icon-sm">download</span>
+                  Download Free
+                </button>
+                <span class="free-tag">No sign-up required</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tiers -->
+        <section class="d-section" id="tiers">
+          <div class="d-section-head">
+            <div class="d-section-eyebrow"><span class="material-symbols-rounded icon-sm">payments</span>Estimated Payout</div>
+            <h2 class="d-section-title">Compensation tiers</h2>
+          </div>
+          <div class="tier-showcase">
+            <div class="tier-show t1">
+              <div class="tier-show-name"><span class="material-symbols-rounded" style="font-size:14px">looks_one</span> Surgical</div>
+              <div class="tier-show-amount">$200K – $600K</div>
+              <div class="tier-show-desc">Craniotomy required for meningioma removal</div>
+            </div>
+            <div class="tier-show t2">
+              <div class="tier-show-name"><span class="material-symbols-rounded" style="font-size:14px">looks_two</span> Multiple</div>
+              <div class="tier-show-amount">$500K – $1M+</div>
+              <div class="tier-show-desc">Recurrence requiring repeated intervention</div>
+            </div>
+            <div class="tier-show t3">
+              <div class="tier-show-name"><span class="material-symbols-rounded" style="font-size:14px">looks_3</span> Permanent</div>
+              <div class="tier-show-amount">$500K – $1M+</div>
+              <div class="tier-show-desc">Permanent neurological or cognitive impairment</div>
+            </div>
+          </div>
+          <div class="alert">
+            <span class="material-symbols-rounded">info</span>
+            <span>These figures are projections based on comparable pharmaceutical MDL settlements. Most firms handle Depo-Provera cases on <strong>contingency — no upfront cost to you.</strong></span>
+          </div>
+        </section>
+
+        <!-- Lab Finder -->
+        <section class="d-section" id="labs">
+          <div class="d-section-head">
+            <div class="d-section-eyebrow"><span class="material-symbols-rounded icon-sm">biotech</span>Diagnostic Resources</div>
+            <h2 class="d-section-title">Find a lab nearby</h2>
+            <p style="font-size:14.5px;color:var(--ink-2);margin-top:8px;line-height:1.55;max-width:580px">Locate certified MRI and neurology imaging centers to obtain the diagnostic records needed to support your claim.</p>
+          </div>
+
+          <div class="lab-search-bar">
+            <div class="lab-search-input-wrap">
+              <span class="material-symbols-rounded">search</span>
+              <input type="text" id="lab-zip" placeholder="Search by ZIP code, city, or address…" onkeydown="if(event.key==='Enter')searchLabs()">
+            </div>
+            <button class="lab-locate-btn" id="lab-locate-btn" onclick="useMyLocation()">
+              <span class="material-symbols-rounded">my_location</span>
+              Use my location
+            </button>
+            <button class="lab-search-go" onclick="searchLabs()">
+              Search
+            </button>
+          </div>
+
+          <div class="lab-filter-row">
+            <span class="lab-filter-label">Filter:</span>
+            <button class="lab-chip active" data-filter="all" onclick="setLabFilter('all', this)">All</button>
+            <button class="lab-chip" data-filter="mri" onclick="setLabFilter('mri', this)">Brain MRI</button>
+            <button class="lab-chip" data-filter="ct" onclick="setLabFilter('ct', this)">CT Scan</button>
+            <button class="lab-chip" data-filter="neuro" onclick="setLabFilter('neuro', this)">Neurology</button>
+            <button class="lab-chip" data-filter="open" onclick="setLabFilter('open', this)">Open now</button>
+          </div>
+
+          <div id="lab-results-area">
+            <div class="lab-empty">
+              <span class="material-symbols-rounded">progress_activity</span>
+              <div class="lab-empty-title">Detecting your location…</div>
+              <div>We'll show certified imaging centers near you.</div>
+            </div>
+          </div>
+
+          <div class="lab-tip">
+            <span class="material-symbols-rounded">checklist</span>
+            <div><strong>What to request:</strong> Ask for a contrast-enhanced brain MRI specifically looking for meningioma. Request both the radiologist's report and the imaging CD — both are needed for your legal claim.</div>
+          </div>
+        </section>
+
+        
+
+        <!-- Lawyers -->
+        <section class="d-section" id="lawyers">
+          <div class="d-section-head">
+            <div class="d-section-eyebrow"><span class="material-symbols-rounded icon-sm">verified_user</span>Verified Partners</div>
+            <h2 class="d-section-title">Trusted legal partners</h2>
+            <p style="font-size:14.5px;color:var(--ink-2);margin-top:8px;line-height:1.55;max-width:580px">These law firms have been independently verified as active participants in Depo-Provera MDL litigation. All work on contingency.</p>
+          </div>
+          <div class="lawyer-grid">
+            <div class="lawyer-card">
+              <div class="lawyer-img"><span class="material-symbols-rounded">balance</span></div>
+              <div class="lawyer-body">
+                <div class="lawyer-name">Simmons Hanly Conroy</div>
+                <div class="lawyer-type">Mass Tort · National</div>
+                <div class="lawyer-badges">
+                  <span class="lawyer-badge badge-fee">No Win, No Fee</span>
+                  <span class="lawyer-badge badge-mdl">MDL Specialist</span>
+                </div>
+                <div class="lawyer-meta">$8B+ recovered for clients in pharmaceutical cases. 30+ years of mass tort experience.</div>
+                <button class="btn btn-tonal" style="width:100%" onclick="alert('Connecting to legal intake form...')">Free Consultation</button>
+              </div>
+            </div>
+            <div class="lawyer-card">
+              <div class="lawyer-img"><span class="material-symbols-rounded">account_balance</span></div>
+              <div class="lawyer-body">
+                <div class="lawyer-name">Levin Papantonio</div>
+                <div class="lawyer-type">Pharma · Pensacola, FL</div>
+                <div class="lawyer-badges">
+                  <span class="lawyer-badge badge-fee">No Win, No Fee</span>
+                  <span class="lawyer-badge badge-rated">AV Preeminent</span>
+                </div>
+                <div class="lawyer-meta">Plaintiffs' Co-Lead Counsel in multiple drug MDLs. Recovered billions for victims.</div>
+                <button class="btn btn-tonal" style="width:100%" onclick="alert('Connecting to legal intake form...')">Free Consultation</button>
+              </div>
+            </div>
+            <div class="lawyer-card">
+              <div class="lawyer-img"><span class="material-symbols-rounded">policy</span></div>
+              <div class="lawyer-body">
+                <div class="lawyer-name">Motley Rice LLC</div>
+                <div class="lawyer-type">Complex · National</div>
+                <div class="lawyer-badges">
+                  <span class="lawyer-badge badge-fee">No Win, No Fee</span>
+                  <span class="lawyer-badge badge-nat">National</span>
+                </div>
+                <div class="lawyer-meta">One of the nation's largest plaintiffs' litigation firms. Active in Depo-Provera MDL.</div>
+                <button class="btn btn-tonal" style="width:100%" onclick="alert('Connecting to legal intake form...')">Free Consultation</button>
+              </div>
+            </div>
+          </div>
+          <div class="lawyer-disclaimer" style="margin-top:14px">Listings are for informational purposes only. Attorney advertising — prior results do not guarantee similar outcomes.</div>
+        </section>
+
+      </div><!-- /.d-main -->
+
+      <!-- ─── STICKY SIDEBAR ─── -->
+      <aside class="d-sidebar">
+        <div class="d-side-cta">
+          <div class="d-side-eyebrow">Free case evaluation</div>
+          <div class="d-side-title">Check your eligibility today.</div>
+          <div class="d-side-amount-block">
+            <div class="d-side-amount-lbl">Estimated range</div>
+            <div class="d-side-amount">$200K – $1M+</div>
+          </div>
+          <button class="btn btn-primary" onclick="selectAndContinue()">
+            Start now
+            <span class="material-symbols-rounded icon-sm">arrow_forward</span>
+          </button>
+          <div class="d-side-features">
+            <div class="d-side-feature"><span class="material-symbols-rounded">check_circle</span>Free, no obligation</div>
+            <div class="d-side-feature"><span class="material-symbols-rounded">check_circle</span>100% confidential</div>
+            <div class="d-side-feature"><span class="material-symbols-rounded">check_circle</span>Takes ~3 minutes</div>
+          </div>
+        </div>
+
+        <div class="d-quick">
+          <div class="d-quick-label">Quick facts</div>
+          <div class="d-quick-row"><span class="d-quick-key">Defendant</span><span class="d-quick-val">Pfizer Inc.</span></div>
+          <div class="d-quick-row"><span class="d-quick-key">Drug</span><span class="d-quick-val">MPA</span></div>
+          <div class="d-quick-row"><span class="d-quick-key">MDL</span><span class="d-quick-val">No. 3140</span></div>
+          <div class="d-quick-row"><span class="d-quick-key">Court</span><span class="d-quick-val">N.D. Illinois</span></div>
+          <div class="d-quick-row"><span class="d-quick-key">Filed</span><span class="d-quick-val">2,100+</span></div>
+          <div class="d-quick-row"><span class="d-quick-key">Status</span><span class="d-quick-val" style="color:var(--success)">● Active</span></div>
+        </div>
+
+        <nav class="d-toc">
+          <div class="d-toc-label">On this page</div>
+          <div class="d-toc-list">
+            <a href="#about" class="d-toc-link"><span class="material-symbols-rounded">menu_book</span>About this case</a>
+            <a href="#timeline" class="d-toc-link"><span class="material-symbols-rounded">timeline</span>Case timeline</a>
+            <a href="#tiers" class="d-toc-link"><span class="material-symbols-rounded">payments</span>Compensation</a>
+            <a href="#labs" class="d-toc-link"><span class="material-symbols-rounded">biotech</span>Find a lab</a>
+            <a href="#ebook" class="d-toc-link"><span class="material-symbols-rounded">menu_book</span>Free guide</a>
+            <a href="#lawyers" class="d-toc-link"><span class="material-symbols-rounded">verified_user</span>Legal partners</a>
+          </div>
+        </nav>
+      </aside>
+    </div><!-- /.d-grid -->
+  </section>
+
+
+
+  <!-- ══════════════ STEP 2 ══════════════ -->
+  <section id="panel-2" class="hidden">
+    <span class="section-eyebrow"><span class="material-symbols-rounded icon-sm">checklist</span>Step 2 of 4</span>
+    <h1 class="display">Your <em>symptoms</em><br>& product.</h1>
+    <p class="section-sub">Select all symptoms you experienced and the specific Depo-Provera product involved.</p>
+
+    <div class="card" id="selected-case-card"></div>
+
+    <div class="card">
+      <div class="sub-label">Primary symptoms experienced</div>
+      <div class="chips" id="symptom-chips"></div>
+
+      <div class="sub-label">Product or formulation involved</div>
+      <div class="product-grid" id="product-chips"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goToStep(1)">
+        <span class="material-symbols-rounded icon-sm">arrow_back</span>Back
+      </button>
+      <button class="btn btn-primary" id="btn-next-2" onclick="goToStep(3)" disabled>
+        Calculate Estimate
+        <span class="material-symbols-rounded icon-sm">arrow_forward</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════ STEP 3 ══════════════ -->
+  <section id="panel-3" class="hidden">
+    <span class="section-eyebrow"><span class="material-symbols-rounded icon-sm">payments</span>Step 3 of 4</span>
+    <h1 class="display">Your <em>estimated</em><br>compensation.</h1>
+    <p class="section-sub">Based on selected symptoms and MDL data from comparable pharmaceutical cases.</p>
+
+    <div class="comp-card">
+      <div class="comp-display">
+        <div class="comp-label">Estimated Range</div>
+        <div class="comp-amount" id="comp-amount-display">$0 – $0</div>
+        <div class="comp-note" id="comp-note-display"></div>
+      </div>
+      <div class="comp-tiers">
+        <div class="sub-label">Select your case tier</div>
+        <div class="tier-grid" id="tier-grid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-eyebrow"><span class="material-symbols-rounded">rule</span>Eligibility Requirements</div>
+      <ul class="elig-list" id="elig-list"></ul>
+    </div>
+
+    <div class="alert">
+      <span class="material-symbols-rounded">info</span>
+      <span>Figures are projections. Your attorney will conduct a full evaluation. Most Depo-Provera firms work on contingency — <strong>no upfront cost to you.</strong></span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goToStep(2)">
+        <span class="material-symbols-rounded icon-sm">arrow_back</span>Back
+      </button>
+      <button class="btn btn-primary" onclick="goToStep(4)">
+        File a Claim
+        <span class="material-symbols-rounded icon-sm">arrow_forward</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════ STEP 4 ══════════════ -->
+  <section id="panel-4" class="hidden">
+    <span class="section-eyebrow"><span class="material-symbols-rounded icon-sm">edit_note</span>Step 4 of 4</span>
+    <h1 class="display">Submit your <em>claim</em>.</h1>
+    <p class="section-sub">Your information is confidential. A case manager will contact you within one business day.</p>
+
+    <div class="card" id="claim-summary-card"></div>
+
+    <div class="card">
+      <div class="sub-label">Personal information</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>First name<span class="req">*</span></label>
+          <input type="text" class="input" id="f-fname" placeholder="Jane">
+        </div>
+        <div class="field">
+          <label>Last name<span class="req">*</span></label>
+          <input type="text" class="input" id="f-lname" placeholder="Smith">
+        </div>
+        <div class="field">
+          <label>Date of birth<span class="req">*</span></label>
+          <input type="date" class="input" id="f-dob">
+        </div>
+        <div class="field">
+          <label>State of residence<span class="req">*</span></label>
+          <select class="input" id="f-state">
+            <option value="">Select state…</option>
+            <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Phone number<span class="req">*</span></label>
+          <input type="tel" class="input" id="f-phone" placeholder="(555) 000-0000">
+        </div>
+        <div class="field">
+          <label>Email address<span class="req">*</span></label>
+          <input type="email" class="input" id="f-email" placeholder="you@email.com">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sub-label">Medical & exposure details</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Year of meningioma diagnosis</label>
+          <input type="number" class="input" id="f-year" placeholder="e.g. 2022" min="1990" max="2026">
+        </div>
+        <div class="field">
+          <label>Duration of Depo-Provera use</label>
+          <select class="input" id="f-duration">
+            <option value="">Select…</option>
+            <option>Less than 6 months</option>
+            <option>6 months – 1 year</option>
+            <option>1 – 2 years</option>
+            <option>2 – 5 years</option>
+            <option>5 – 10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Treating physician / hospital (optional)</label>
+          <input type="text" class="input" id="f-doc" placeholder="Dr. Name, Hospital, City">
+        </div>
+        <div class="field full">
+          <label>Describe your experience<span class="req">*</span></label>
+          <textarea class="input" id="f-desc" rows="4" placeholder="Describe when you started using Depo-Provera, when you were diagnosed, and how this has affected your life…"></textarea>
+        </div>
+        <div class="field full">
+          <label>Do you have medical records?</label>
+          <select class="input" id="f-docs">
+            <option value="">Select…</option>
+            <option>Yes — MRI/imaging reports and prescription records</option>
+            <option>Yes — partial records available</option>
+            <option>No — but I can obtain them</option>
+            <option>Unsure</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sub-label">Consent</div>
+      <div class="consent">
+        <input type="checkbox" id="f-consent">
+        <label for="f-consent">I authorize ClaimPath and affiliated attorneys to contact me about my potential Depo-Provera claim. I understand this is not legal advice and does not create an attorney-client relationship until a retainer is signed. I have read the <a href="#">Privacy Policy</a>.</label>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="goToStep(3)">
+        <span class="material-symbols-rounded icon-sm">arrow_back</span>Back
+      </button>
+      <button class="btn btn-primary" onclick="submitClaim()">
+        <span class="material-symbols-rounded icon-sm">send</span>
+        Submit Claim
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════ SUCCESS ══════════════ -->
+  <section id="panel-success" class="hidden">
+    <div class="success-screen">
+      <div class="success-mark"><span class="material-symbols-rounded">check</span></div>
+      <h1 class="success-title">Claim <em>submitted</em>.</h1>
+      <p class="success-sub">Your Depo-Provera case has been received and assigned to a specialist. You'll receive an email confirmation shortly. A case manager will contact you within one business day.</p>
+      <div class="case-ref" id="case-ref-display">CASE-2026-XXXXX</div>
+      <br>
+      <button class="btn btn-outline" onclick="location.reload()">Submit another claim</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ─── CASE DATA ───
+const tort = {
+  id: 4, cat: "Pharmaceutical", name: "Depo-Provera / Brain Tumor (Meningioma)",
+  comp: "$200K – $1M+", status: "active",
+  statusLabel: "Active — 2,100+ cases",
+  products: ["Depo-Provera", "Depo-SubQ Provera 104", "Generic medroxyprogesterone injection"],
+  symptoms: ["Intracranial meningioma", "Craniotomy required", "Headaches / migraines", "Vision loss or changes", "Seizures", "Hearing loss", "Cognitive deficits", "Balance problems"],
+  tiers: [
+    { name: "Tier 1 · Surgical", range: "$200K – $600K" },
+    { name: "Tier 2 · Multiple", range: "$500K – $1M+" },
+    { name: "Tier 3 · Permanent", range: "$500K – $1M+" }
+  ],
+  defaultRange: "$200K – $600K",
+  elig: [
+    "Received Depo-Provera injection (medroxyprogesterone acetate) for 1 or more years",
+    "Diagnosed with intracranial meningioma after period of use",
+    "Claim is within applicable state statute of limitations (typically 2–3 years from diagnosis)",
+    "Not previously settled or dismissed for the same injury"
+  ],
+  desc: "Injectable contraceptive linked to elevated risk of intracranial meningioma per a landmark 2024 BMJ study."
+};
+
+let selectedSymptoms = new Set();
+let selectedProduct = null;
+let selectedTier = null;
+let currentStep = 1;
+let inDetailView = false;
+
+// ─── LAB DATA ───
+const labsDB = [
+  { name: "LabCorp Imaging Center", address: "247 Medical Plaza, Suite 101", distance: 1.2, rating: 4.7, tests: ["mri", "ct"], testLabels: ["Brain MRI", "CT Scan"], open: true, icon: "biotech" },
+  { name: "Quest Diagnostics – Neurology", address: "8800 Corporate Center Drive", distance: 2.4, rating: 4.5, tests: ["mri", "neuro"], testLabels: ["Brain MRI", "Neurology"], open: true, icon: "local_hospital" },
+  { name: "Advanced Imaging Associates", address: "3301 N Federal Hwy, Floor 2", distance: 3.1, rating: 4.8, tests: ["mri", "ct", "neuro"], testLabels: ["MRI", "CT", "Neuro"], open: false, icon: "neurology" },
+  { name: "Regional Medical Center Radiology", address: "1200 Hospital Boulevard", distance: 4.0, rating: 4.6, tests: ["mri"], testLabels: ["Brain MRI"], open: true, icon: "medical_services" },
+  { name: "MedExpress Imaging Suite", address: "4500 W Touhy Avenue", distance: 5.2, rating: 4.4, tests: ["mri", "ct"], testLabels: ["Brain MRI", "CT Scan"], open: true, icon: "biotech" },
+  { name: "Northshore Neuroscience Institute", address: "2650 Ridge Avenue", distance: 6.8, rating: 4.9, tests: ["mri", "neuro"], testLabels: ["Brain MRI", "Neurology"], open: true, icon: "neurology" }
+];
+
+let currentLabFilter = 'all';
+let currentLocation = '';
+let currentLocationLabel = '';
+
+function setLabFilter(filter, btn) {
+  currentLabFilter = filter;
+  document.querySelectorAll('.lab-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderLabs();
+}
+
+function getFilteredLabs() {
+  if (currentLabFilter === 'all') return labsDB;
+  if (currentLabFilter === 'open') return labsDB.filter(l => l.open);
+  return labsDB.filter(l => l.tests.includes(currentLabFilter));
+}
+
+function renderLabs() {
+  const area = document.getElementById('lab-results-area');
+  if (!area) return;
+  const labs = getFilteredLabs();
+  if (labs.length === 0) {
+    area.innerHTML = `<div class="lab-empty">
+      <span class="material-symbols-rounded">search_off</span>
+      <div class="lab-empty-title">No labs match your filter</div>
+      <div>Try a different filter or search location.</div>
+    </div>`;
+    return;
+  }
+  area.innerHTML = `
+    <div class="lab-status-meta">
+      <span class="material-symbols-rounded icon-fill">location_on</span>
+      <strong>${labs.length}</strong> result${labs.length !== 1 ? 's' : ''} near <strong>${currentLocationLabel || currentLocation}</strong> · sorted by distance
+    </div>
+    <div class="lab-results-list">
+      ${labs.map(lab => `
+        <div class="lab-card">
+          <div class="lab-icon"><span class="material-symbols-rounded">${lab.icon}</span></div>
+          <div class="lab-info">
+            <div class="lab-name">${lab.name}</div>
+            <div class="lab-address"><span class="material-symbols-rounded" style="font-size:14px">location_on</span>${lab.address}</div>
+            <div class="lab-tags">
+              <span class="lab-tag ${lab.open ? 'open' : 'closed'}">${lab.open ? '● Open Now' : '○ Closed'}</span>
+              <span class="lab-tag dist">${lab.distance} mi</span>
+              ${lab.testLabels.map(t => `<span class="lab-tag test">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="lab-actions">
+            <div class="lab-rating"><span class="material-symbols-rounded">star</span>${lab.rating}</div>
+            <button class="btn btn-tonal btn-sm" onclick="alert('Opening directions for ${lab.name}...')">
+              <span class="material-symbols-rounded icon-sm">directions</span>Directions
+            </button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function showLabLoading(msg = 'Loading labs…') {
+  const area = document.getElementById('lab-results-area');
+  if (!area) return;
+  area.innerHTML = `
+    <div class="lab-status-meta">
+      <span class="material-symbols-rounded" style="animation:spin 1s linear infinite">progress_activity</span>
+      ${msg}
+    </div>
+    <div class="lab-loading">
+      ${[1,2,3].map(()=>`<div class="lab-skeleton"></div>`).join('')}
+    </div>
+  `;
+}
+
+function searchLabs() {
+  const zipInput = document.getElementById('lab-zip');
+  const zip = zipInput.value.trim();
+  if (!zip) {
+    zipInput.focus();
+    zipInput.parentElement.parentElement.style.borderColor = 'var(--error)';
+    setTimeout(() => zipInput.parentElement.parentElement.style.borderColor = '', 2000);
+    return;
+  }
+  currentLocation = zip;
+  currentLocationLabel = zip;
+  showLabLoading(`Searching near <strong>${zip}</strong>…`);
+  setTimeout(renderLabs, 600);
+}
+
+function useMyLocation() {
+  const btn = document.getElementById('lab-locate-btn');
+  if (!btn) return;
+  btn.classList.add('loading');
+  btn.querySelector('.material-symbols-rounded').textContent = 'progress_activity';
+
+  showLabLoading('Detecting your location…');
+
+  if (!navigator.geolocation) {
+    fallbackLocation();
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      // Real app would reverse-geocode pos.coords.latitude, pos.coords.longitude
+      currentLocation = `${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)}`;
+      currentLocationLabel = 'your current location';
+      document.getElementById('lab-zip').value = '';
+      document.getElementById('lab-zip').placeholder = '📍 Using current location';
+      btn.classList.remove('loading');
+      btn.querySelector('.material-symbols-rounded').textContent = 'my_location';
+      setTimeout(renderLabs, 400);
+    },
+    () => {
+      fallbackLocation();
+    },
+    { timeout: 6000, enableHighAccuracy: false }
+  );
+}
+
+function fallbackLocation() {
+  // Default fallback location
+  currentLocation = '60601';
+  currentLocationLabel = 'Chicago, IL (default)';
+  const btn = document.getElementById('lab-locate-btn');
+  if (btn) {
+    btn.classList.remove('loading');
+    btn.querySelector('.material-symbols-rounded').textContent = 'my_location';
+  }
+  setTimeout(renderLabs, 400);
+}
+
+// Auto-fetch labs when detail page opens
+function autoLoadLabs() {
+  showLabLoading('Detecting your location…');
+  if (!navigator.geolocation) {
+    fallbackLocation();
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      currentLocation = `${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)}`;
+      currentLocationLabel = 'your current location';
+      setTimeout(renderLabs, 500);
+    },
+    () => fallbackLocation(),
+    { timeout: 5000, enableHighAccuracy: false }
+  );
+}
+
+function downloadEbook() {
+  const content = `DEPO-PROVERA LAWSUIT GUIDE 2026
+ClaimPath Legal Resource Center
+==========================================
+
+WHAT IS DEPO-PROVERA?
+Depo-Provera is a brand name for medroxyprogesterone acetate (MPA),
+a hormonal contraceptive injection administered every 3 months.
+
+THE MENINGIOMA LINK
+A landmark 2024 BMJ study found women who used Depo-Provera for
+1+ year faced a 5.6x increased risk of intracranial meningioma.
+
+THE LAWSUIT
+MDL No. 3140 — Northern District of Illinois
+Active cases: 2,100+
+
+COMPENSATION TIERS
+• Tier 1 (Surgical): $200K – $600K
+• Tier 2 (Multiple surgeries): $500K – $1M+
+• Tier 3 (Permanent deficit): $500K – $1M+
+
+NEXT STEPS
+1. Gather Depo-Provera prescription records
+2. Obtain MRI/imaging reports
+3. Contact a qualified mass tort attorney
+4. File through ClaimPath for free evaluation
+
+ClaimPath.com | 2026`;
+
+  const blob = new Blob([content], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Depo-Provera-Lawsuit-Guide-2026.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ─── NAV ───
+function viewDetails() {
+  inDetailView = true;
+  document.body.classList.add('detail-mode');
+  document.getElementById('panel-1').classList.add('hidden');
+  document.getElementById('stepper-bar').style.display = 'none';
+  document.getElementById('panel-detail').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  initFadeObserver();
+  // Auto-fetch labs once when detail view opens
+  setTimeout(autoLoadLabs, 300);
+}
+
+function hideDetails() {
+  inDetailView = false;
+  document.body.classList.remove('detail-mode');
+  document.getElementById('panel-detail').classList.remove('active');
+  document.getElementById('panel-1').classList.remove('hidden');
+  document.getElementById('stepper-bar').style.display = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectAndContinue() {
+  if (inDetailView) hideDetails();
+  goToStep(2);
+}
+
+function updateStepperFill(n) {
+  const pct = (n / 4) * 100;
+  document.getElementById('stepper-fill').style.width = pct + '%';
+}
+
+function goToStep(n) {
+  document.body.classList.remove('detail-mode');
+  for (let i = 1; i <= 4; i++) {
+    const panel = document.getElementById(`panel-${i}`);
+    if (panel) panel.classList.add('hidden');
+    const navEl = document.getElementById(`step-${i}`);
+    navEl.classList.remove('active', 'completed');
+    const numEl = navEl.querySelector('.step-num');
+    if (i < n) { navEl.classList.add('completed'); numEl.innerHTML = '<span class="material-symbols-rounded">check</span>'; }
+    else if (i === n) { navEl.classList.add('active'); numEl.textContent = i; }
+    else { numEl.textContent = i; }
+  }
+  document.getElementById(`panel-${n}`).classList.remove('hidden');
+  document.getElementById('stepper-bar').style.display = '';
+  document.getElementById('panel-detail').classList.remove('active');
+  inDetailView = false;
+  currentStep = n;
+  updateStepperFill(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (n === 2) buildStep2();
+  if (n === 3) buildStep3();
+  if (n === 4) buildStep4();
+}
+
+// ─── STEP 2 ───
+function buildStep2() {
+  const card = document.getElementById('selected-case-card');
+  card.innerHTML = `
+    <div style="display:flex;align-items:flex-start;gap:18px">
+      <div style="width:52px;height:52px;border-radius:14px;background:var(--primary-tonal);display:grid;place-items:center;flex-shrink:0">
+        <span class="material-symbols-rounded" style="color:var(--primary);font-size:26px;font-variation-settings:'FILL' 1">balance</span>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-3);margin-bottom:4px">Selected Case</div>
+        <div style="font-family:var(--font-display);font-size:22px;line-height:1.2;letter-spacing:-0.015em;margin-bottom:6px">${tort.name}</div>
+        <div style="font-size:13.5px;color:var(--ink-2);line-height:1.55;margin-bottom:14px">${tort.desc}</div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div>
+            <div class="info-label">Estimated range</div>
+            <div style="font-size:15px;font-weight:600;color:var(--success)">${tort.comp}</div>
+          </div>
+          <div>
+            <div class="info-label">Status</div>
+            <div><span class="nav-pill"><span class="pulse"></span>${tort.statusLabel}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('symptom-chips').innerHTML = tort.symptoms.map((s,i) => `
+    <div class="chip" id="sym-${i}" onclick="toggleSymptom(${i}, this)">
+      <span class="material-symbols-rounded chip-check">check</span>${s}
+    </div>
+  `).join('');
+
+  document.getElementById('product-chips').innerHTML = tort.products.map((p,i) => `
+    <div class="product-pill" id="prod-${i}" onclick="selectProduct(${i}, this)">${p}</div>
+  `).join('');
+
+  checkStep2();
+}
+
+function toggleSymptom(i, el) {
+  el.classList.toggle('selected');
+  if (el.classList.contains('selected')) selectedSymptoms.add(i);
+  else selectedSymptoms.delete(i);
+  checkStep2();
+}
+
+function selectProduct(i, el) {
+  document.querySelectorAll('.product-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedProduct = i;
+  checkStep2();
+}
+
+function checkStep2() {
+  const ok = selectedSymptoms.size > 0 && selectedProduct !== null;
+  document.getElementById('btn-next-2').disabled = !ok;
+}
+
+// ─── STEP 3 ───
+function buildStep3() {
+  document.getElementById('comp-amount-display').innerHTML = tort.tiers[0].range.replace('–', '<em>–</em>');
+  document.getElementById('comp-note-display').textContent =
+    `Based on ${selectedSymptoms.size} selected symptom${selectedSymptoms.size !== 1 ? 's' : ''} and MDL data through Q1 2026.`;
+
+  document.getElementById('tier-grid').innerHTML = tort.tiers.map((tier, i) => `
+    <div class="tier-card ${i===0?'selected':''}" onclick="selectTier(${i}, this, '${tier.range}')">
+      <div class="tier-name">${tier.name}</div>
+      <div class="tier-amount">${tier.range}</div>
+    </div>
+  `).join('');
+
+  selectedTier = tort.tiers[0].range;
+
+  document.getElementById('elig-list').innerHTML = tort.elig.map((e,i) => `
+    <li class="elig-item">
+      <span class="elig-num">${i+1}</span>
+      <span>${e}</span>
+    </li>
+  `).join('');
+}
+
+function selectTier(i, el, range) {
+  document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTier = range;
+  document.getElementById('comp-amount-display').innerHTML = range.replace('–', '<em>–</em>');
+}
+
+// ─── STEP 4 ───
+function buildStep4() {
+  const syms = Array.from(selectedSymptoms).map(i => tort.symptoms[i]).join(' · ');
+  document.getElementById('claim-summary-card').innerHTML = `
+    <div class="card-eyebrow"><span class="material-symbols-rounded">summarize</span>Claim Summary</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div><div class="info-label">Case type</div><div class="info-value" style="font-size:14px">${tort.name}</div></div>
+      <div><div class="info-label">Estimated range</div><div class="info-value" style="font-size:14px;color:var(--success)">${selectedTier || tort.defaultRange}</div></div>
+      <div style="grid-column:1/-1"><div class="info-label">Symptoms</div><div class="info-value" style="font-size:14px;font-weight:400">${syms}</div></div>
+      <div style="grid-column:1/-1"><div class="info-label">Product</div><div class="info-value" style="font-size:14px;font-weight:400">${tort.products[selectedProduct]}</div></div>
+    </div>
+  `;
+}
+
+// ─── SUBMIT ───
+function submitClaim() {
+  const required = ['f-fname','f-lname','f-dob','f-state','f-phone','f-email','f-desc'];
+  let ok = true;
+  let firstInvalid = null;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.style.borderColor = 'var(--error)';
+      el.style.boxShadow = '0 0 0 4px var(--error-tonal)';
+      ok = false;
+      if (!firstInvalid) firstInvalid = el;
+    } else {
+      el.style.borderColor = '';
+      el.style.boxShadow = '';
+    }
+  });
+  if (!document.getElementById('f-consent').checked) {
+    alert('Please accept the consent agreement to submit your claim.');
+    return;
+  }
+  if (!ok) {
+    if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const ref = 'CASE-2026-DP-' + Math.random().toString(36).substring(2,8).toUpperCase();
+  document.getElementById('case-ref-display').textContent = ref;
+  for (let i = 1; i <= 4; i++) document.getElementById(`panel-${i}`).classList.add('hidden');
+  document.getElementById('panel-success').classList.remove('hidden');
+  for (let i = 1; i <= 4; i++) {
+    const navEl = document.getElementById(`step-${i}`);
+    navEl.classList.remove('active');
+    navEl.classList.add('completed');
+    navEl.querySelector('.step-num').innerHTML = '<span class="material-symbols-rounded">check</span>';
+  }
+  updateStepperFill(4);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── FADE OBSERVER ───
+function initFadeObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateStepperFill(1);
+});
+</script>
+</body>
+</html>
